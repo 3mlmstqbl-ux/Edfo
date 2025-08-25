@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقهى الفجر - التدريب المحاسبي المتقدم | منصة التدريب المهني</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .scenario-info {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  .task-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+  }
+  .task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  .task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .task-title {
+    font-weight: bold;
+    color: #333;
+  }
+  .task-xp {
+    background: #4CAF50;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+  .task-description {
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .task-details {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .journal-entry-form {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 10px;
+    display: none;
+  }
+  .journal-entry-form.active {
+    display: block;
+  }
+  .entry-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .entry-row input, .entry-row select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  .status-completed {
+    background: #d4edda;
+    border-color: #c3e6cb;
+  }
+  .status-pending {
+    background: #fff3cd;
+    border-color: #ffeaa7;
+  }
+  .ledger-section {
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .account-balance {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+  }
+  .debit { color: #e74c3c; }
+  .credit { color: #27ae60; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مقهى الفجر - التدريب المحاسبي المتقدم</h1>
+  <div id="datetime"></div>
+</header>
+
+<main>
+  <section class="scenario-info">
+    <h2>🏪 مرحباً بك في مقهى الفجر (المرحلة المتقدمة)</h2>
+    <p>أنت المحاسب المسؤول عن تسجيل العمليات المالية لمقهى الفجر. المقهى يقدم القهوة والمشروبات والمعجنات الطازجة. مهمتك هي تسجيل القيود اليومية وإعداد التقارير المالية.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+      <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">
+        <strong>رأس المال الأولي:</strong><br>75,000 ريال
+      </div>
+      <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">
+        <strong>النقدية في البنك:</strong><br>50,000 ريال
+      </div>
+      <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">
+        <strong>المعدات:</strong><br>30,000 ريال
+      </div>
+      <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">
+        <strong>المخزون:</strong><br>5,000 ريال
+      </div>
+    </div>
+  </section>
+
+  <section id="accountingTasks">
+    <h2>📋 المهام المحاسبية - شهر أغسطس 2025 (المرحلة المتقدمة)</h2>
+    <div id="tasksContainer">
+      <!-- Tasks will be loaded here by JavaScript -->
+    </div>
+  </section>
+
+  <section class="ledger-section">
+    <h2>📊 دفتر الأستاذ العام</h2>
+    <div id="ledgerAccounts">
+      <!-- Ledger accounts will be displayed here -->
+    </div>
+  </section>
+
+  <section>
+    <button onclick="location.href=\'index.html\'" style="background: #6c757d; margin-right: 10px;">العودة للوحة الرئيسية</button>
+    <button onclick="generateFinancialStatements()" style="background: #17a2b8;">إنشاء القوائم المالية</button>
+  </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+  // بيانات المهام المحاسبية المتقدمة
+  const accountingTasks = [
+    {
+      id: \'task1\',
+      date: \'2025-08-01\',
+      title: \'بيع قهوة وكعك - العملية الأولى\',
+      description: \'تم بيع قهوة وكعك للعملاء نقداً بمبلغ 450 ريال\',
+      details: \'العملية: مبيعات نقدية\\nالمبلغ: 450 ريال\\nالحسابات المتأثرة: النقدية (مدين) - المبيعات (دائن)\',
+      xp: 15,
+      status: \'pending\',
+      correctEntry: {
+        debit: { account: \'النقدية\', amount: 450 },
+        credit: { account: \'المبيعات\', amount: 450 }
+      }
+    },
+    {
+      id: \'task2\',
+      date: \'2025-08-02\',
+      title: \'شراء حبوب قهوة\',
+      description: \'تم شراء حبوب قهوة من المورد نقداً بمبلغ 800 ريال\',
+      details: \'العملية: مشتريات نقدية\\nالمبلغ: 800 ريال\\nالحسابات المتأثرة: المشتريات (مدين) - النقدية (دائن)\',
+      xp: 15,
+      status: \'pending\',
+      correctEntry: {
+        debit: { account: \'المشتريات\', amount: 800 },
+        credit: { account: \'النقدية\', amount: 800 }
+      }
+    },
+    {
+      id: \'task3\',
+      date: \'2025-08-03\',
+      title: \'دفع إيجار المقهى\',
+      description: \'تم دفع إيجار المقهى لشهر أغسطس نقداً بمبلغ 3000 ريال\',
+      details: \'العملية: دفع مصروف\\nالمبلغ: 3000 ريال\\nالحسابات المتأثرة: مصروف الإيجار (مدين) - النقدية (دائن)\',
+      xp: 15,
+      status: \'pending\',
+      correctEntry: {
+        debit: { account: \'مصروف الإيجار\', amount: 3000 },
+        credit: { account: \'النقدية\', amount: 3000 }
+      }
+    },
+    {
+      id: \'task4\',
+      date: \'2025-08-04\',
+      title: \'مبيعات يوم مزدحم\',
+      description: \'تم بيع قهوة ومعجنات في يوم مزدحم نقداً بمبلغ 1200 ريال\',
+      details: \'العملية: مبيعات نقدية\\nالمبلغ: 1200 ريال\\nالحسابات المتأثرة: النقدية (مدين) - المبيعات (دائن)\',
+      xp: 15,
+      status: \'pending\',
+      correctEntry: {
+        debit: { account: \'النقدية\', amount: 1200 },
+        credit: { account: \'المبيعات\', amount: 1200 }
+      }
+    },
+    {
+      id: \'task5\',
+      date: \'2025-08-05\',
+      title: \'دفع راتب الموظف\',
+      description: \'تم دفع راتب الموظف لنصف الشهر نقداً بمبلغ 1500 ريال\',
+      details: \'العملية: دفع راتب\\nالمبلغ: 1500 ريال\\nالحسابات المتأثرة: مصروف الرواتب (مدين) - النقدية (دائن)\',
+      xp: 15,
+      status: \'pending\',
+      correctEntry: {
+        debit: { account: \'مصروف الرواتب\', amount: 1500 },
+        credit: { account: \'النقدية\', amount: 1500 }
+      }
+    },
+    {
+      id: \'task6\',
+      date: \'2025-08-06\',
+      title: \'شراء مواد على الحساب\',
+      description: \'تم شراء حليب وسكر من المورد على الحساب بمبلغ 600 ريال\',
+      details: \'العملية: مشتريات آجلة\\nالمبلغ: 600 ريال\\nالحسابات المتأثرة: المشتريات (مدين) - الموردون (دائن)\',
+      xp: 20,
+      status: \'pending\',
+      correctEntry: {
+        debit: { account: \'المشتريات\', amount: 600 },
+        credit: { account: \'الموردون\', amount: 600 }
+      }
+    },
+    {
+      id: \'task7\',
+      date: \'2025-08-07\',
+      title: \'مردودات مبيعات\',
+      description: \'أعاد عميل بعض المعجنات الفاسدة بقيمة 50 ريال واسترد نقوده\',
+      details: \'العملية: مردودات مبيعات نقدية\\nالمبلغ: 50 ريال\\nالحسابات المتأثرة: مردودات المبيعات (مدين) - النقدية (دائن)\',
+      xp: 25,
+      status: \'pending\',
+      correctEntry: {
+        debit: { account: \'مردودات المبيعات\', amount: 50 },
+        credit: { account: \'النقدية\', amount: 50 }
+      }
+    },
+    {
+      id: \'task8\',
+      date: \'2025-08-08\',
+      title: \'الحصول على قرض\',
+      description: \'تم الحصول على قرض من البنك بقيمة 10,000 ريال لتمويل التوسع\',
+      details: \'العملية: قرض بنكي\\nالمبلغ: 10,000 ريال\\nالحسابات المتأثرة: النقدية (مدين) - قروض بنكية (دائن)\',
+      xp: 30,
+      status: \'pending\',
+      correctEntry: {
+        debit: { account: \'النقدية\', amount: 10000 },
+        credit: { account: \'قروض بنكية\', amount: 10000 }
+      }
+    }
+  ];
+
+  // حسابات دفتر الأستاذ المتقدمة
+  let ledgerAccounts = {
+    \'النقدية\': { balance: 50000, type: \'asset\' },
+    \'المعدات\': { balance: 30000, type: \'asset\' },
+    \'المخزون\': { balance: 5000, type: \'asset\' },
+    \'الموردون\': { balance: 10000, type: \'liability\' },
+    \'قروض بنكية\': { balance: 0, type: \'liability\' },
+    \'رأس المال\': { balance: 75000, type: \'equity\' },
+    \'المبيعات\': { balance: 0, type: \'revenue\' },
+    \'مردودات المبيعات\': { balance: 0, type: \'contra-revenue\' },
+    \'المشتريات\': { balance: 0, type: \'expense\' },
+    \'مصروف الإيجار\': { balance: 0, type: \'expense\' },
+    \'مصروف الرواتب\': { balance: 0, type: \'expense\' }
+  };
+
+  function renderAccountingTasks() {
+    const tasksContainer = document.getElementById(\'tasksContainer\');
+    tasksContainer.innerHTML = \'\';
+    
+    accountingTasks.forEach(task => {
+      const taskCard = document.createElement(\'div\');
+      taskCard.className = `task-card status-${task.status}`;
+      taskCard.innerHTML = `
+        <div class="task-header">
+          <div class="task-title">${task.title}</div>
+          <div class="task-xp">+${task.xp} XP</div>
+        </div>
+        <div class="task-description">${task.description}</div>
+        <div class="task-details">${task.details.replace(/\\n/g, \'<br>\')}</div>
+        <div style="display: flex; gap: 10px;">
+          <button onclick="toggleJournalForm(\'${task.id}\')" ${task.status === \'completed\' ? \'disabled\' : \'\'}>
+            ${task.status === \'completed\' ? \'تم التسجيل ✓\' : \'تسجيل القيد\'}
+          </button>
+          ${task.status === \'completed\' ? \'<span style="color: green; font-weight: bold;">مكتمل</span>\' : \'\'}
+        </div>
+        <div id="form-${task.id}" class="journal-entry-form">
+          <h4>تسجيل القيد اليومي:</h4>
+          <div class="entry-row">
+            <label>الحساب المدين:</label>
+            <label>المبلغ:</label>
+            <label></label>
+          </div>
+          <div class="entry-row">
+            <select id="debit-account-${task.id}">
+              <option value="">اختر الحساب المدين</option>
+              ${Object.keys(ledgerAccounts).map(account => `<option value="${account}">${account}</option>`).join(\'\')}
+            </select>
+            <input type="number" id="debit-amount-${task.id}" placeholder="المبلغ">
+            <span></span>
+          </div>
+          <div class="entry-row">
+            <label>الحساب الدائن:</label>
+            <label>المبلغ:</label>
+            <label></label>
+          </div>
+          <div class="entry-row">
+            <select id="credit-account-${task.id}">
+              <option value="">اختر الحساب الدائن</option>
+              ${Object.keys(ledgerAccounts).map(account => `<option value="${account}">${account}</option>`).join(\'\')}
+            </select>
+            <input type="number" id="credit-amount-${task.id}" placeholder="المبلغ">
+            <span></span>
+          </div>
+          <button onclick="submitJournalEntry(\'${task.id}\')" style="background: #28a745;">تأكيد القيد</button>
+          <button onclick="toggleJournalForm(\'${task.id}\')" style="background: #6c757d;">إلغاء</button>
+        </div>
+      `;
+      tasksContainer.appendChild(taskCard);
+    });
+  }
+
+  function toggleJournalForm(taskId) {
+    const form = document.getElementById(`form-${taskId}`);
+    form.classList.toggle(\'active\');
+  }
+
+  function submitJournalEntry(taskId) {
+    const task = accountingTasks.find(t => t.id === taskId);
+    const debitAccount = document.getElementById(`debit-account-${taskId}`).value;
+    const debitAmount = parseFloat(document.getElementById(`debit-amount-${taskId}`).value);
+    const creditAccount = document.getElementById(`credit-account-${taskId}`).value;
+    const creditAmount = parseFloat(document.getElementById(`credit-amount-${taskId}`).value);
+
+    // التحقق من صحة الإدخال
+    if (!debitAccount || !creditAccount || !debitAmount || !creditAmount) {
+      alert(\'يرجى ملء جميع الحقول\');
+      return;
+    }
+
+    if (debitAmount !== creditAmount) {
+      alert(\'يجب أن يكون المبلغ المدين مساوياً للمبلغ الدائن\');
+      return;
+    }
+
+    // التحقق من صحة القيد (اختياري - يمكن تعطيله للسماح بالتجريب)
+    const isCorrect = (
+      debitAccount === task.correctEntry.debit.account &&
+      creditAccount === task.correctEntry.credit.account &&
+      debitAmount === task.correctEntry.debit.amount
+    );
+
+    if (isCorrect) {
+      // تحديث أرصدة الحسابات
+      updateLedgerAccounts(debitAccount, debitAmount, \'debit\');
+      updateLedgerAccounts(creditAccount, creditAmount, \'credit\');
+      
+      // تحديث حالة المهمة
+      task.status = \'completed\';
+      
+      // إضافة XP
+      data.xp += task.xp;
+      updateDashboard();
+      saveData();
+      
+      alert(\'تم تسجيل القيد بنجاح! +\' + task.xp + \' XP\');
+    } else {
+      alert(\'القيد غير صحيح. يرجى المراجعة والمحاولة مرة أخرى.\');
+    }
+
+    renderAccountingTasks();
+    renderLedger();
+  }
+
+  function updateLedgerAccounts(account, amount, type) {
+    if (!ledgerAccounts[account]) {
+      ledgerAccounts[account] = { balance: 0, type: \'unknown\' };
+    }
+
+    if (type === \'debit\') {
+      if (ledgerAccounts[account].type === \'asset\' || ledgerAccounts[account].type === \'expense\' || ledgerAccounts[account].type === \'contra-revenue\') {
+        ledgerAccounts[account].balance += amount;
+      } else {
+        ledgerAccounts[account].balance -= amount;
+      }
+    } else { // credit
+      if (ledgerAccounts[account].type === \'liability\' || ledgerAccounts[account].type === \'equity\' || ledgerAccounts[account].type === \'revenue\') {
+        ledgerAccounts[account].balance += amount;
+      } else {
+        ledgerAccounts[account].balance -= amount;
+      }
+    }
+  }
+
+  function renderLedger() {
+    const ledgerContainer = document.getElementById(\'ledgerAccounts\');
+    ledgerContainer.innerHTML = \'\';
+    
+    Object.entries(ledgerAccounts).forEach(([account, data]) => {
+      const accountDiv = document.createElement(\'div\');
+      accountDiv.className = \'account-balance\';
+      accountDiv.innerHTML = `
+        <span><strong>${account}</strong> (${getAccountTypeArabic(data.type)})</span>
+        <span class="${data.balance >= 0 ? \'debit\' : \'credit\'}">${Math.abs(data.balance).toLocaleString()} ريال</span>
+      `;
+      ledgerContainer.appendChild(accountDiv);
+    });
+  }
+
+  function getAccountTypeArabic(type) {
+    const types = {
+      \'asset\': \'أصل\',
+      \'liability\': \'التزام\',
+      \'equity\': \'حقوق ملكية\',
+      \'revenue\': \'إيراد\',
+      \'contra-revenue\': \'إيراد مقابل\',
+      \'expense\': \'مصروف\'
+    };
+    return types[type] || \'غير محدد\';
+  }
+
+  function generateFinancialStatements() {
+    alert(\'ميزة إنشاء القوائم المالية ستكون متاحة قريباً!\');
+  }
+
+  // تحميل البيانات عند بدء الصفحة
+  renderAccountingTasks();
+  renderLedger();
+  updateDateTime();
+</script>
+</body>
+</html>
+

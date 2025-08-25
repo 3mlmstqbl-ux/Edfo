@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر الارتقاء - منصة التدريب المهني</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>🚀 مختبر الارتقاء</h1>
+<p>منصة التدريب المهني الشاملة - محاكاة واقعية لتطوير مهارات الأعمال</p>
+<div id="datetime"></div>
+</header>
+
+<main class="fade-in">
+<section id="dashboard">
+<h2>📊 لوحة التحكم الشخصية</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+  <div>
+    <p>المستوى الحالي: <span id="level">1</span></p>
+    <p>نقاط الخبرة: <span id="xp">0</span> XP</p>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: 0%" id="xp-progress"></div>
+    </div>
+  </div>
+  <div>
+    <p>الراتب الافتراضي: <span id="salary">3,000</span> ريال</p>
+    <p>آخر تقييم: <span id="rating" class="badge">ضعيف</span></p>
+  </div>
+</div>
+<div style="margin-top: 1rem;">
+  <p>الشارات المكتسبة:</p>
+  <div id="badges-container">
+    <span id="badges">لا توجد شارات بعد</span>
+  </div>
+</div>
+<button onclick="exportData()" class="success">📄 تصدير تقرير التقدم</button>
+</section>
+
+<section id="paths">
+<h2>🎯 مسارات التدريب المتخصصة</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+  <button onclick="location.href='accounting.html'" class="path-button">
+    📊 المحاسبة<br>
+    <small>القيود اليومية • دفتر الأستاذ • القوائم المالية</small>
+  </button>
+  <button onclick="openPath('المالية')" class="path-button">
+    💰 المالية<br>
+    <small>التحليل المالي • الميزانيات • الاستثمار</small>
+  </button>
+  <button onclick="openPath('الإدارة')" class="path-button">
+    👥 الإدارة<br>
+    <small>إدارة المشاريع • القيادة • التخطيط</small>
+  </button>
+  <button onclick="openPath('الاقتصاد')" class="path-button">
+    📈 الاقتصاد<br>
+    <small>العرض والطلب • السوق • التضخم</small>
+  </button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+  <button onclick="openPath('الإحصاء')" class="path-button">
+    📊 الإحصاء<br>
+    <small>تحليل البيانات • الرسوم البيانية</small>
+  </button>
+  <button onclick="openPath('اللغة الإنجليزية')" class="path-button">
+    🌍 اللغة الإنجليزية<br>
+    <small>مصطلحات الأعمال • التقارير</small>
+  </button>
+  <button onclick="openPath('الذكاء الاصطناعي')" class="path-button">
+    🤖 الذكاء الاصطناعي<br>
+    <small>أتمتة المهام • تحليل ذكي</small>
+  </button>
+  <button onclick="openPath('مهارات أخرى')" class="path-button">
+    🔧 مهارات أخرى<br>
+    <small>الضرائب • القانون • إدارة الوقت</small>
+  </button>
+</div>
+</section>
+
+<section id="pathContent">
+<h2>📋 تفاصيل المسار</h2>
+<div class="alert success">
+  <strong>مرحباً بك في مختبر الارتقاء!</strong><br>
+  اختر أحد مسارات التدريب أعلاه لتبدأ رحلتك في تطوير المهارات المهنية. 
+  نوصي بالبدء بمسار <strong>المحاسبة</strong> حيث ستتدرب على محاكاة واقعية لإدارة مقهى الفجر.
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem;">
+  <div style="background: rgba(52, 152, 219, 0.1); padding: 1.5rem; border-radius: 8px;">
+    <h3>🎯 هدفك</h3>
+    <p>تطوير مهاراتك المهنية من خلال محاكاة واقعية لبيئة العمل، مع نظام تقييم وترقيات يحاكي الواقع المهني.</p>
+  </div>
+  <div style="background: rgba(46, 204, 113, 0.1); padding: 1.5rem; border-radius: 8px;">
+    <h3>📈 نظام التقدم</h3>
+    <p>اكسب نقاط الخبرة (XP) من خلال إنجاز المهام، واحصل على ترقيات وزيادات في الراتب الافتراضي.</p>
+  </div>
+  <div style="background: rgba(243, 156, 18, 0.1); padding: 1.5rem; border-radius: 8px;">
+    <h3>🏆 الشارات</h3>
+    <p>اجمع الشارات والإنجازات التي تثبت تقدمك، واستخدمها في ملف أعمالك المهني.</p>
+  </div>
+</div>
+</section>
+
+<section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+<h2 style="color: white; border-bottom-color: rgba(255,255,255,0.3);">💡 نصائح للنجاح</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+  <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+    <strong>🎯 ركز على مسار واحد:</strong><br>
+    ابدأ بمسار المحاسبة وأتقنه قبل الانتقال للمسارات الأخرى.
+  </div>
+  <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+    <strong>📅 التزم بجدول يومي:</strong><br>
+    خصص 30-60 دقيقة يومياً للتدريب للحصول على أفضل النتائج.
+  </div>
+  <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+    <strong>📊 راقب تقدمك:</strong><br>
+    استخدم تقارير التقدم لمراجعة إنجازاتك وتحديد نقاط التحسين.
+  </div>
+</div>
+</section>
+</main>
+
+<script src="script.js"></script>
+<script>
+// تحديث شريط التقدم
+function updateProgressBar() {
+  const xpProgress = document.getElementById('xp-progress');
+  const currentXP = data.xp;
+  const maxXP = 100; // XP مطلوب للمستوى التالي
+  const progressPercentage = (currentXP / maxXP) * 100;
+  xpProgress.style.width = Math.min(progressPercentage, 100) + '%';
+}
+
+// تحديث عرض الشارات
+function updateBadgesDisplay() {
+  const badgesContainer = document.getElementById('badges-container');
+  if (data.badges && data.badges.length > 0) {
+    badgesContainer.innerHTML = data.badges.map(badge => 
+      `<span class="badge success">${badge}</span>`
+    ).join('');
+  } else {
+    badgesContainer.innerHTML = '<span class="badge">لا توجد شارات بعد</span>';
+  }
+}
+
+// تحديث عرض التقييم
+function updateRatingDisplay() {
+  const ratingElement = document.getElementById('rating');
+  const rating = data.rating;
+  ratingElement.className = 'badge';
+  
+  if (rating === 'ممتاز') {
+    ratingElement.className += ' success';
+  } else if (rating === 'جيد') {
+    ratingElement.className += ' info';
+  } else {
+    ratingElement.className += ' warning';
+  }
+}
+
+// تحديث لوحة التحكم مع التحسينات الجديدة
+function updateDashboard() {
+  const xpElement = document.getElementById("xp");
+  if (xpElement) xpElement.innerText = data.xp.toLocaleString();
+
+  const levelElement = document.getElementById("level");
+  if (levelElement) levelElement.innerText = data.level;
+
+  const salaryElement = document.getElementById("salary");
+  if (salaryElement) salaryElement.innerText = data.salary.toLocaleString();
+
+  const ratingElement = document.getElementById("rating");
+  if (ratingElement) ratingElement.innerText = data.rating;
+
+  updateProgressBar();
+  updateBadgesDisplay();
+  updateRatingDisplay();
+}
+
+// تحديث لوحة التحكم عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', function() {
+  updateDashboard();
+});
+</script>
+</body>
+</html>
+
